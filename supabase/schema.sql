@@ -143,11 +143,11 @@ grant execute on function public.get_my_invite_count() to authenticated;
 grant execute on function public.claim_yalda_invite(uuid,uuid) to anon,authenticated;
 
 -- بعد از ثبت‌نام مالک با شماره موبایل، شماره را جایگزین کن و این بلوک را از حالت توضیح خارج کن:
--- DO $$
--- DECLARE v_owner uuid;
--- BEGIN
---   SELECT id INTO v_owner FROM auth.users WHERE phone='+989121234567' LIMIT 1;
---   IF v_owner IS NULL THEN RAISE EXCEPTION 'شماره مالک پیدا نشد؛ ابتدا در سایت ثبت‌نام کن.'; END IF;
---   DELETE FROM public.festival_admins;
---   INSERT INTO public.festival_admins(user_id,role) VALUES(v_owner,'owner');
--- END $$;
+ DO $$
+ DECLARE v_owner uuid;
+ BEGIN
+   SELECT id INTO v_owner FROM auth.users WHERE phone='+989212056983' LIMIT 1;
+   IF v_owner IS NULL THEN RAISE EXCEPTION 'شماره مالک پیدا نشد؛ ابتدا در سایت ثبت‌نام کن.'; END IF;
+   DELETE FROM public.festival_admins;
+   INSERT INTO public.festival_admins(user_id,role) VALUES(v_owner,'owner');
+ END $$;
